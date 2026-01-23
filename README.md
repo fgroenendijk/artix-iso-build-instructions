@@ -31,6 +31,7 @@
     pacman -Sy \
       nvme-cli \
       libnvme \
+      hdparm \
       smartmontools \
       testdisk \
       sysstat \
