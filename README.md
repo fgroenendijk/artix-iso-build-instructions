@@ -24,7 +24,7 @@
 
 ### Install packages
 
-    pacman -Sy \
+    pacman -Suy \
       nvme-cli \
       libnvme \
       hdparm \
@@ -33,19 +33,16 @@
       sysstat \
       gparted
 
+### Autostart ssh (optional)
+
+    rc-update add sshd default
+
 ### Add documentation to desktop
 
 Place the file you want to add to the desktop in:
 
-    sudo cp WIPE_INSTRUCTIONS.txt /var/lib/artools/buildiso/plasma/artix/livefs/usr/share/doc/artix
-
-Add to the desktop items:
-
-    sudo vim /var/lib/artools/buildiso/plasma/artix/livefs/usr/bin/desktop-items
-
-Add the line below to desktop-items:
-
-    cp $docs/WIPE_INSTRUCTIONS.txt "$xdg"/WIPE_INSTRUCTIONS.txt
+    sudo mkdir /var/lib/artools/buildiso/plasma/artix/livefs/home/artix/Desktop
+    cp WIPE_INSTRUCTIONS.txt /var/lib/artools/buildiso/plasma/artix/livefs/home/artix/Desktop
 
 ### Cleanup
 
