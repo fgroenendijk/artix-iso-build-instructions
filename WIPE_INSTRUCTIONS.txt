@@ -1,0 +1,47 @@
+------------------------------------------
+Wiping instructions
+------------------------------------------
+
+------------------------------------------
+ Detecting Disk Types
+------------------------------------------
+ To list non-rotational (SSD or NVMe) disks:
+     lsblk -d -o NAME,ROTA | grep ' 0$'
+
+ To list rotational (HDD) disks:
+     lsblk -d -o NAME,ROTA | grep ' 1$'
+
+------------------------------------------
+ NVMe Disks
+------------------------------------------
+ NVMe disks usually start with: /dev/nvme
+ To wipe an NVMe disk, use:
+     nvme format /dev/nvmeXn1 --ses=1
+
+------------------------------------------
+ SATA SSDs
+------------------------------------------
+ Check before wiping if a SATA SSD is frozen:
+     hdparm -I /dev/sdX | grep frozen
+ It should say: 'not frozen'
+ If it says 'frozen', suspend the PC and resume to unfreeze it.
+
+ Check if the SATA SSD supports secure erase:
+     hdparm -I /dev/sdX | grep Security
+
+ If secure erase is supported, erase with:
+     hdparm --user-master u --security-erase password /dev/sdX
+
+------------------------------------------
+ HDDs (Rotational Disks)
+------------------------------------------
+ To wipe an HDD securely, run:
+     shred -v -n 3 -z /dev/sdX
+
+------------------------------------------
+ Notes:
+ - '/dev/sdX' refers to your specific disk (e.g., /dev/sda)
+
+ ⚠️  WARNING: Triple-check disk names before running!
+------------------------------------------
+
