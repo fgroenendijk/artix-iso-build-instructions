@@ -2,7 +2,7 @@
 
 ## Start the buildiso process
 
-  buildiso -p plasma -i openrc -q
+    buildiso -p plasma -i openrc -q
 
 ## To add packages or edit files
 
